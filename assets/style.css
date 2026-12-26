@@ -155,9 +155,15 @@ img { max-width: 100%; height: auto; display: block; }
   overflow: hidden;
 }
 
-.lab-hits { position: absolute; inset: 0; width: 100%; height: 100%; }
-.lab-hits polygon { fill: transparent; cursor: pointer; }
-.lab-hits a:focus { outline: none; }
+.lab[data-active] { cursor: pointer; }
+
+.lab-front {
+  position: absolute;
+  height: auto;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity .25s ease;
+}
 
 .lab-glow {
   position: absolute;
@@ -191,9 +197,42 @@ img { max-width: 100%; height: auto; display: block; }
   transition: opacity .2s ease;
 }
 
-/* Phones and tablets have no hover, so their labels stay visible. */
+.station:hover { text-decoration: none; }
+.station:focus-visible { opacity: 1; outline: 2px solid var(--blue); outline-offset: 2px; }
+
+/* Phones and tablets have no hover, so their labels stay visible and tappable. */
 @media (hover: none) {
-  .station { opacity: 1; top: var(--cy); transform: translate(-50%, -50%); }
+  .station { opacity: 1; pointer-events: auto; top: var(--cy); transform: translate(-50%, -50%); }
+}
+
+/* section pages: the lab figure on the left, the content on the right */
+
+.with-figure {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  gap: 3rem;
+  align-items: start;
+  max-width: calc(var(--measure) + 220px + 3rem);
+  margin: 0 auto;
+}
+.page-figure {
+  position: sticky;
+  top: 6rem;
+  margin: 3.5rem 0 0;
+  display: flex;
+  justify-content: center;
+}
+.page-figure img { max-height: 340px; width: auto; max-width: 100%; }
+.with-figure .wrap { margin: 0; padding-left: 0; padding-right: 0; }
+
+/* blank-slate pages */
+
+.empty-note {
+  padding: 2rem 1.5rem;
+  border: 1px dashed var(--line);
+  border-radius: 8px;
+  color: var(--muted);
+  text-align: center;
 }
 
 /* cards (projects, publications, repos) */
@@ -259,6 +298,9 @@ img { max-width: 100%; height: auto; display: block; }
   .portrait { order: -1; max-width: 220px; }
   .lab { border-radius: 0; }
   .station { padding: .2rem .4rem; font-size: .68rem; box-shadow: 2px 2px 0 var(--ink); }
+  .with-figure { grid-template-columns: 1fr; gap: 0; padding: 0 1.25rem; }
+  .page-figure { position: static; padding-top: 1.8rem; }
+  .page-figure img { max-height: 160px; }
   .simple-list li { grid-template-columns: 1fr; gap: .1rem; }
   .pmr div { grid-template-columns: 1fr; gap: 0; }
   .pmr dt { padding-top: 0; }

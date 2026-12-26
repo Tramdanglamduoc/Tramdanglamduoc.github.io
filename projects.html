@@ -1,6 +1,7 @@
 ---
 layout: default
 title: Projects
+figure: projects
 lede: "Most of my work circles one question: how can medical AI stay useful when data is scarce, private, or expensive? Each project below reads as problem → method → result."
 permalink: /projects/
 ---
@@ -19,8 +20,22 @@ permalink: /projects/
 </article>
 {% endfor %}
 
+<h2>Hackathons</h2>
+<ul class="simple-list">
+{% for h in site.data.hackathons %}
+  <li>
+    <span class="when">{{ h.year }}</span>
+    <span class="what">
+      {% if h.url %}<a href="{{ h.url }}">{{ h.title }}</a>{% else %}{{ h.title }}{% endif %}
+      {% if h.host %}<em>{{ h.host }}</em>{% endif %}
+      <em>{{ h.what }}</em>
+    </span>
+  </li>
+{% endfor %}
+</ul>
+
 <h2>Earlier engineering projects</h2>
 <ul class="simple-list">
-  <li><span class="when">2022 –</span><span class="what">Thuốc, co-founder. A medication-information app; I lead the image-recognition work for identifying drug names and brands.</span></li>
-  <li><span class="when">2023</span><span class="what">Home-based automatic medication dispenser. Co-designed in SolidWorks and AutoCAD and programmed on Arduino Cloud.</span></li>
+  <li><span class="when">2022–2023</span><span class="what"><a href="https://tramdanglamduoc.github.io/Thuoc/index.html">Thuốc</a>, founder<em>A medication-information website: how to use common medicines, their side effects and general pharmaceutical knowledge. I led the image-recognition work for identifying drug and brand names.</em></span></li>
+  <li><span class="when">2023</span><span class="what">Home-based automatic medication dispenser<em>Co-designed in SolidWorks and AutoCAD and programmed on Arduino Cloud.</em></span></li>
 </ul>

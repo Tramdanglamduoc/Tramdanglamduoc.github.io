@@ -1,0 +1,23 @@
+- year: 2026
+  title: 3rd Place, LG Sustainability Coopetition "Swap the Problem"
+  host: LG Electronics × Riga Technical University
+  what: Aura Home Hub, an AI smart-home hub that connects legacy appliances through infrared transmitters, reuses old smartphones as its display, and schedules devices to save energy.
+- year: 2025
+  title: Finalist (Top 7), AWAKE Hackathon
+  host: Northern Dimension Partnership on Culture (NDPC)
+  what: Took ALL-IN-A from concept to a custom-coded web prototype, with a TypeScript front end and AI that recommends music from the user's mood and listening history.
+  url: https://drive.google.com/drive/folders/1X7PgT9tbeVJqAjOVZX4MfeiJtVuYnRdR?usp=drive_link
+- year: 2025
+  title: Finalist (Top 9), Hack4AI Hackathon
+  what: NextCare Recovery Pathways, a full-stack platform (React, Node.js, Express, MongoDB) that helps patients manage recovery after treatment, with a risk score that flags who needs closer follow-up.
+  url: https://github.com/KamaleshAshokkumarKowsalya/nextcare-recovery-pathways
+- year: 2025
+  title: Finalist (Top 9), Women in Tech Hackathon
+  host: Riga TechGirls
+  what: ALL-IN-A, an AI music-therapy app concept supporting women with postpartum depression; designed the first mobile prototype and the core user journey.
+  url: https://drive.google.com/drive/folders/1oHzyYkeBoQpHGbomnrYyep5e9IFsXRef?usp=drive_link
+- year: 2024
+  title: Finalist (Top 13), Women in Tech Hackathon
+  host: Riga TechGirls
+  what: An AR app in Unity that recognizes a food product and shows its calories and nutrients.
+  url: https://youtu.be/bFORsRer3Ps

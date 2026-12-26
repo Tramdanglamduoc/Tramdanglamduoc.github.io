@@ -3,27 +3,30 @@ selected:
     title: An Industrial Evaluation of MDDOAI Framework for Automated CI/CD Pipeline Generation
     venue: Proceedings of ENASE 2026 (conference paper)
     note: Evaluates generating GitLab CI/CD pipelines from software architecture models in a multi-project industrial setting.
-  - year: 2026
-    title: "Software Architecture Models and Model-Driven Transformations: A Systematic Literature Review"
-    venue: Under review
+    url: https://www.insticc.org/node/TechnicalProgram/enase/2026/presentationDetails/150482
   - year: 2026
     title: Using Large-Scale Datasets To Enhance Diagnosis In Limited Multi-Spectral Skin Imaging
     venue: Bachelor's thesis, Riga Technical University (grade 9/10)
+    url: https://github.com/Tramdanglamduoc/skin-lesion-thesis
   - year: 2024
     title: Performance Evaluation of Federated Learning Techniques in Brain Tumor Classification
     venue: Technical report, MaSSP Data Science 2024
-    url: https://github.com/Tramdanglamduoc/Federated-Learning-in-Brain-Tumor-Classification/blob/Main/docs/report.pdf
-
-earlier:
+    url: https://drive.google.com/drive/folders/1VS1UVlPK2Lw9sMq29nfJfQZSRXfBUSxt?usp=drive_link
   - year: 2024
     title: IoT Security Challenges and Solutions
-    venue: Review paper
+    venue: Review paper, independent research project
+    url: https://drive.google.com/file/d/1sELHjf_61Wp1n3o3G-NOzj-XGF60XI84/view?usp=sharing
+
+earlier:
   - year: 2023
     title: Synthesis of Fe₂O₃ Nanoparticles to Be Used in Non-Contact Heating in Clinical Applications
-    venue: Student research paper
+    venue: Research paper · superparamagnetic iron oxide nanoparticles for cancer hyperthermia and MRI
+    url: https://drive.google.com/drive/folders/1C92SI1XR2Irervd9yyN_XxKxahbf_TNr?usp=sharing
   - year: 2023
     title: Fabrication of Silver Nanoparticles for Melamine Detection in Milk
-    venue: Student research paper
+    venue: Research paper
+    url: https://drive.google.com/drive/folders/1riBXvl5IdcadxSxXh2moR0qhvEZzPhK3?usp=drive_link
   - year: 2022
     title: Memory Reconsolidation Behavior Therapy Method for Patients with Chronic Stress, Anxiety Disorders, and Phobias
-    venue: Student research paper
+    venue: Research paper
+    url: https://drive.google.com/drive/folders/1AmjJGpXJfYtz2OZkYZ7B0bNW_ocOStCQ?usp=drive_link
