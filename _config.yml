@@ -14,3 +14,4 @@ cv: ""
 
 exclude:
   - README.md
+  - tools/

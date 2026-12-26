@@ -1,23 +1,24 @@
-- title: TissueSense
-  context: Özyeğin University, Istanbul · Summer 2026
+- title: Force estimation and haptic feedback in simulated robotic surgery (TissueSense)
+  context: Summer research, Özyeğin University, Istanbul · 2026 · supervised by Prof. Burçin Ünlü
   problem: Robotic surgery takes away the surgeon's sense of touch, so it is hard to know how much force a tool puts on tissue.
-  method: A web-based surgical simulator built on viscoelastic tissue models (Kelvin–Voigt, Maxwell) for liver, kidney and spleen across six laparoscopic instruments, with bootstrap uncertainty, sensitivity analysis and an audio preview of haptic feedback.
-  result: An interactive tool for estimating tool–tissue forces, developed for research on physics-informed AI for haptic feedback in simulated robotic surgery.
+  method: A physics-informed framework built on TissueSense, a web-based simulator with viscoelastic tissue models (Kelvin–Voigt, Maxwell) for liver, kidney and spleen across six laparoscopic instruments, with bootstrap uncertainty and an audio preview of haptic feedback.
+  result: Tool–tissue force estimates turned into tactile cues for the surgeon, in an interactive tool anyone can open in a browser.
   tags: [Surgical AI, Physics-informed modeling, Simulation]
-
-- title: Segmentation for AI-assisted gynecologic laparoscopy
-  context: Project · 2026
-  problem: In laparoscopic video, instruments and anatomy overlap and move constantly, which makes automated assistance hard.
-  method: A segmentation pipeline for surgical instruments and anatomy on the GynSurg dataset.
-  result: In progress.
-  tags: [Surgical AI, Computer vision]
+  links:
+    - label: Live demo
+      url: https://force-estimation-and-haptic-feedback.netlify.app
+    - label: Code
+      url: https://github.com/Tramdanglamduoc/Force-Estimation-and-Haptic-Feedback-in-Simulated-Robotic-Surgery
 
 - title: Multispectral skin lesion diagnosis with limited data
-  context: Bachelor's thesis, Riga Technical University · 2025–2026
+  context: Bachelor's thesis, Riga Technical University · 2025–2026 · supervised by Dr. Dmitrijs Bļizņuks
   problem: Multispectral skin imaging carries richer information than ordinary photos, but its datasets are too small to train deep models from scratch.
-  method: Multistage transfer learning (ImageNet → HAM10000 → multispectral) and a multimodal network that fuses images with clinical metadata, evaluated with 5-fold stratified group cross-validation.
-  result: Compared multimodal and image-only models and HAM10000- vs. ImageNet-only pretraining on a proprietary multispectral dataset. Graded 9/10.
+  method: MultiModalSkinNet and ImageOnlySkinNet, trained with multistage transfer learning (ImageNet → HAM10000 → multispectral) and fusing images with clinical metadata, evaluated with 5-fold stratified group cross-validation.
+  result: Compared multimodal and image-only models, and HAM10000- vs. ImageNet-only pretraining, on a proprietary multispectral dataset. Graded 9/10.
   tags: [Medical imaging, Transfer learning, Multimodal learning]
+  links:
+    - label: Code
+      url: https://github.com/Tramdanglamduoc/skin-lesion-thesis
 
 - title: Federated learning for brain tumor classification
   context: MaSSP Data Science 2024 · Team project
@@ -28,11 +29,13 @@
   links:
     - label: Code
       url: https://github.com/Tramdanglamduoc/Federated-Learning-in-Brain-Tumor-Classification
+    - label: Report
+      url: https://github.com/Tramdanglamduoc/Federated-Learning-in-Brain-Tumor-Classification/blob/Main/docs/report.pdf
 
 - title: Decoding in-ear EEG across people
-  context: BCI-I × IDUN EEG Analysis Challenge
+  context: BCI-I & IDUN EEG Analysis Challenge (Kaggle) · 2024 · Top 5 on the leaderboard
   problem: EEG differs a lot from person to person, so a model has to work on someone it has never seen.
-  method: A 1D CNN with signal augmentation on single-channel in-ear EEG, validated leave-one-subject-out and ensembled across folds.
+  method: A 1D CNN with signal augmentation on single-channel in-ear EEG sleep data, validated leave-one-subject-out and ensembled across folds.
   result: Mean weighted F1 of 0.454 and balanced accuracy of 0.280 on unseen subjects, against 0.143 chance for 7 classes.
   tags: [Neuro, EEG, Brain–computer interfaces]
   links:
@@ -42,9 +45,16 @@
 - title: Knowledge retrieval for biomedical literature
   context: TEEP, Taipei Medical University · 2026 –
   problem: Important findings are scattered across thousands of papers, and researchers can't read them all.
-  method: Automated paper retrieval, knowledge graphs and retrieval-augmented generation (RAG).
+  method: Automated literature-mining pipelines, knowledge graphs and retrieval-augmented generation (RAG) for an LLM-based multi-agent research system.
   result: Ongoing. Details will be shared when the work is published.
   tags: [Knowledge graphs, RAG, Literature mining]
+
+- title: Segmentation for AI-assisted gynecologic laparoscopy
+  context: Project · 2026
+  problem: In laparoscopic video, instruments and anatomy overlap and move constantly, which makes automated assistance hard.
+  method: A segmentation pipeline for surgical instruments and anatomy on the GynSurg dataset.
+  result: In progress.
+  tags: [Surgical AI, Computer vision]
 
 - title: Multilingual personal health record
   context: Personal project · 2026
@@ -55,4 +65,3 @@
   links:
     - label: Code
       url: https://github.com/Tramdanglamduoc/EHR
-

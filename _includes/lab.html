@@ -1,19 +1,60 @@
-<div class="lab">
+<div class="lab" id="lab">
   <img src="/assets/img/lab.webp" alt="An isometric research lab where each object leads to a part of this site" width="1800" height="1385">
   {% for s in site.data.stations %}
-  <img class="lab-glow" data-station="{{ s.slug }}" src="/assets/img/lab/{{ s.slug }}.webp" alt="" style="left: {{ s.left }}%; top: {{ s.top }}%; width: {{ s.width }}%;">
+  <img class="lab-glow" data-station="{{ s.slug }}" data-url="{{ s.url }}" src="/assets/img/lab/{{ s.slug }}.webp" alt="" style="left: {{ s.left }}%; top: {{ s.top }}%; width: {{ s.width }}%;">
+  {% if s.front %}<img class="lab-front" data-station="{{ s.slug }}" src="/assets/img/lab/front-{{ s.slug }}.webp" alt="" style="left: {{ s.left }}%; top: {{ s.top }}%; width: {{ s.width }}%;">{% endif %}
   {% endfor %}
-  <svg class="lab-hits" viewBox="0 0 650 500">
-    {% for s in site.data.stations %}
-    <a href="{{ s.url }}" data-station="{{ s.slug }}" aria-label="{{ s.name }}"><polygon points="{{ s.hull }}"/></a>
-    {% endfor %}
-  </svg>
   {% for s in site.data.stations %}
-  <span class="station" data-station="{{ s.slug }}" style="left: {{ s.label_x }}%; --top: {{ s.label_y }}%; --cy: {{ s.label_cy }}%;" aria-hidden="true">{{ s.name }}</span>
+  <a class="station" data-station="{{ s.slug }}" href="{{ s.url }}" style="left: {{ s.label_x }}%; --top: {{ s.label_y }}%; --cy: {{ s.label_cy }}%;">{{ s.name }}</a>
   {% endfor %}
 </div>
 <style>
   {% for s in site.data.stations %}
-  .lab:has(a[data-station="{{ s.slug }}"]:is(:hover, :focus-visible)) [data-station="{{ s.slug }}"]{% if forloop.last %}{% else %},{% endif %}
+  .lab[data-active="{{ s.slug }}"] [data-station="{{ s.slug }}"],
+  .lab:has(.station[data-station="{{ s.slug }}"]:focus-visible) [data-station="{{ s.slug }}"]{% unless forloop.last %},{% endunless %}
   {% endfor %} { opacity: 1; }
 </style>
+<script>
+  // Hover and clicks follow each figure's real outline: a point counts as "on" a figure
+  // when that figure's cut-out image is not transparent there.
+  (() => {
+    const lab = document.getElementById("lab");
+    const figures = [...lab.querySelectorAll(".lab-glow")].map((img) => ({ img, pixels: null }));
+
+    figures.forEach((f) => {
+      const read = () => {
+        const canvas = document.createElement("canvas");
+        canvas.width = f.img.naturalWidth;
+        canvas.height = f.img.naturalHeight;
+        const ctx = canvas.getContext("2d", { willReadFrequently: true });
+        ctx.drawImage(f.img, 0, 0);
+        f.pixels = ctx.getImageData(0, 0, canvas.width, canvas.height);
+      };
+      f.img.complete ? read() : f.img.addEventListener("load", read);
+    });
+
+    const hit = (event) => {
+      for (const f of figures) {
+        if (!f.pixels) continue;
+        const r = f.img.getBoundingClientRect();
+        const x = Math.floor(((event.clientX - r.left) / r.width) * f.pixels.width);
+        const y = Math.floor(((event.clientY - r.top) / r.height) * f.pixels.height);
+        if (x < 0 || y < 0 || x >= f.pixels.width || y >= f.pixels.height) continue;
+        if (f.pixels.data[(y * f.pixels.width + x) * 4 + 3] > 40) return f.img;
+      }
+      return null;
+    };
+
+    lab.addEventListener("pointermove", (event) => {
+      const img = hit(event);
+      if (img) lab.dataset.active = img.dataset.station;
+      else delete lab.dataset.active;
+    });
+    lab.addEventListener("pointerleave", () => delete lab.dataset.active);
+    lab.addEventListener("click", (event) => {
+      if (event.target.closest(".station")) return;
+      const img = hit(event);
+      if (img) location.href = img.dataset.url;
+    });
+  })();
+</script>

@@ -1,3 +1,11 @@
+- name: skin-lesion-thesis
+  url: https://github.com/Tramdanglamduoc/skin-lesion-thesis
+  stack: PyTorch · Jupyter
+  description: Code for my bachelor's thesis. Multimodal and image-only skin lesion classifiers with multistage transfer learning from ImageNet and HAM10000 to multispectral images.
+- name: Force-Estimation-and-Haptic-Feedback-in-Simulated-Robotic-Surgery
+  url: https://github.com/Tramdanglamduoc/Force-Estimation-and-Haptic-Feedback-in-Simulated-Robotic-Surgery
+  stack: JavaScript · Web Audio API
+  description: TissueSense, a browser-based simulator that estimates tool–tissue forces from viscoelastic models and turns them into sound. Has a live demo.
 - name: Federated-Learning-in-Brain-Tumor-Classification
   url: https://github.com/Tramdanglamduoc/Federated-Learning-in-Brain-Tumor-Classification
   stack: PyTorch · Jupyter
@@ -6,6 +14,10 @@
   url: https://github.com/Tramdanglamduoc/BCI-I-IDUN-EEG-Analysis-Challenge
   stack: PyTorch · Jupyter
   description: A 1D CNN for in-ear EEG with leave-one-subject-out validation, a data download script and documented limitations.
+- name: Retrieve-Papers
+  url: https://github.com/Tramdanglamduoc/Retrieve-Papers
+  stack: Python
+  description: A PubMed literature crawler that turns a keyword plan in a YAML file into a search, collects full texts from legal sources, and keeps a ledger of what is found and missing.
 - name: EHR
   url: https://github.com/Tramdanglamduoc/EHR
   stack: HTML · CSS · JavaScript

@@ -24,6 +24,10 @@
     </nav>
   </header>
 
+  {% if page.figure %}
+  <div class="with-figure">
+    <figure class="page-figure"><img src="/assets/img/lab/{{ page.figure }}.webp" alt=""></figure>
+  {% endif %}
   <main class="wrap">
     {% if page.title %}
     <header class="page-head">
@@ -34,6 +38,7 @@
     {% endif %}
     {{ content }}
   </main>
+  {% if page.figure %}</div>{% endif %}
 
   <footer class="site-footer">
     <p>© 2026 {{ site.author }}</p>
